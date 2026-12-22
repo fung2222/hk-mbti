@@ -77,6 +77,14 @@ if not chrome or chrome.group(1) != ver:
 priv = read("privacy.html")
 if ("v" + ver) not in priv:
     fails.append("privacy.html 冇標示現行版本 v%s" % ver)
+# 所有「最後更新：… · vX.Y.Z」版本標示都要跟 VERSION（唔止四處）
+for f in ("index.html", "privacy.html"):
+    stamps = re.findall(r"最後更新：</b>[^·<]*·\s*v([0-9.]+)", read(f))
+    if not stamps:
+        fails.append("%s 冇「最後更新：… · vX.Y.Z」版本標示" % f)
+    for sv in stamps:
+        if sv != ver:
+            fails.append("%s「最後更新」版本 v%s ≠ VERSION %s" % (f, sv, ver))
 if idx.count('class="ver-more"') != 3:
     fails.append("三個測試版本卡各自要有 .ver-more 詳細說明（而家 %d 個）" % idx.count('class="ver-more"'))
 notes.append("版本 %s（manifest/sw/chrome 一致）" % ver)
