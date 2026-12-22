@@ -110,7 +110,20 @@ chk("★ hashtag 基線 1172 → 同卡底距 ≥ 100px、同分數條底 1120 �
     return 1280 - 1172 >= 100 && 1172 - barBottom >= 40;
   })());
 chk("★ 分數列上移 24px（960 → 936）令底部有空間", /let y = 936;/.test(HTML) && !/let y = 960;/.test(HTML));
-chk("★ CARD_FONT_ID 已 bump（舊紀錄縮圖會自動重畫）", /CARD_FONT_ID = "archivo-ta5"/.test(HTML));
+chk("★ CARD_FONT_ID 已 bump（舊紀錄縮圖會自動重畫）", /CARD_FONT_ID = "archivo-ta6"/.test(HTML));
+// 2026-12-22：分享卡分數列左邊 label 曾經包住分數（畫成「企硬力10」），右邊又再畫「10/10」→ 重複數字
+(function(){
+  const scoreCalls = F.filter(c => c.y >= 936 && c.y <= 1096);
+  const labels = scoreCalls.filter(c => c.align === "left");
+  const values = scoreCalls.filter(c => c.align === "right");
+  const badLabel = labels.filter(c => /\d/.test(c.t));
+  chk("★ 分數列左邊 label 冇包住數字（唔可以畫成「企硬力10」）",
+      labels.length === 3 && badLabel.length === 0,
+      labels.map(c=>c.t).join(" / "));
+  chk("★ 分數列右邊數值係 X/10（3 條）",
+      values.length === 3 && values.every(c => /^\d+\/10$/.test(c.t)),
+      values.map(c=>c.t).join(" / "));
+})();
   console.log("===== 分享卡版面測試 " + ok + "/" + total + "=====");
   process.exit(ok===total?0:1);
 })();
