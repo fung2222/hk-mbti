@@ -297,6 +297,11 @@ if "play.google.com/store/apps/details?id=com.fung2222.hkmbti" not in _e_html:
 for _w in ["五星好評", "5星好評", "獎勵評分", "好評送禮", "評分送"]:
     if _w in _e_html:
         _e_problems.append("評分引導唔可以有獎勵字眼（違反 Play 政策）：" + _w)
+# 2026-12-22（Roy 批准「加入評價功能」）：結果頁都要有 Play 評分入口
+_r_i = _e_html.find('id="result"')
+_r_seg = _e_html[_r_i:_e_html.find('id="resultFolder"', _r_i)] if _r_i >= 0 else ""
+if "play.google.com/store/apps/details?id=com.fung2222.hkmbti" not in _r_seg:
+    _e_problems.append("結果頁冇去 Google Play 評分嘅入口")
 
 
 # 每段文案唔准太長（中文會喺任何位斷行 → 會劈開詞語／出孤行）
