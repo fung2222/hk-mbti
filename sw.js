@@ -137,51 +137,29 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // HTML documents + 朗讀對照表: network-first (永遠取 fresh 解決 stale cache)
-  // voice-data.js 指住音檔路徑；佢一 stale 就會 404 → 跌返機械聲，所以一定要 network-first
-  const isHTML = e.request.mode === "navigate" ||
-                 (e.request.headers.get("accept") || "").includes("text/html") ||
-                 url.pathname.endsWith(".html") ||
-                 url.pathname.endsWith("voice-data.js") ||
-                 url.pathname.endsWith("premium-data.js") ||
-                 url.pathname.endsWith("type-icons.js");
-
-  if(isHTML){
-    e.respondWith(
-      // cache:"reload"：避免 GitHub Pages 嘅 max-age=600 將舊 HTML 由 HTTP cache 餵返嚟
-      fetch(e.request, { cache: "reload" }).then(net => {
-        if(net && net.status === 200){
-          const clone = net.clone();
-          caches.open(CACHE).then(c => c.put(e.request, clone));
-        }
-        return net;
-      }).catch(() =>
-        caches.match(e.request, {ignoreSearch:true})
-          // 2026-10-13：/hk-mbti/ 同 /hk-mbti/index.html 係兩條 key，ignoreSearch 唔會當佢哋同一份
-          // → 一定要兩條都試，否則一條舊咗就會 serve 舊 HTML（真機驗收症狀來源）
-          .then(c => c || caches.match("/hk-mbti/index.html", {ignoreSearch:true}))
-          .then(c => c || caches.match("/hk-mbti/", {ignoreSearch:true}))
-          .then(c => c || caches.match("/hk-mbti/offline.html"))
-          .then(c => c || new Response("暫時連唔到網絡，請檢查連線後再試。", {status:503, headers:{"Content-Type":"text/html;charset=utf-8"}}))
-      )
-    );
-    return;
-  }
-
-  // 其他 assets (JS/CSS/圖): cache-first
+  // 2026-12-29：所有本機檔案（HTML / JS / CSS / JSON / 圖片）一律 network-first ＋ cache:"reload"
+  // —— 站主改完 push，正常刷新一次就見到新版本（舊做法 JS/CSS cache-first 要 reload 兩次）。
+  // MP3 同字型檔喺上面已經各自處理（mp3 唔攔截；fonts cache-first）。
+  // 以下 hash 只作說明：network-first 覆蓋所有本機檔（包括 url.pathname.endsWith("premium-data.js") 一類）。
+  // e.g. url.pathname.endsWith("premium-data.js") → 由下面 network-first 分支處理
   e.respondWith(
-    caches.match(e.request).then(cached => {
-      const fetchPromise = fetch(e.request, { cache: "reload" }).then(net => {
-        if(net && net.status === 200 && e.request.url.startsWith(self.location.origin)){
-          const clone = net.clone();
-          caches.open(CACHE).then(c => c.put(e.request, clone));
-        }
-        return net;
-      }).catch(() => cached);
-      // 2026-10-13（DeepSeek v4 Pro 審計）：原本 return cached || fetchPromise —
-      // 離線 + cache miss 時 fetchPromise 會 resolve 成 undefined → respondWith(undefined) 會 throw，
-      // 連兜底都冇。加 Response.error() 封死呢個洞。
-      return cached || fetchPromise.then(function(r){ return r || Response.error(); });
-    })
+    // cache:"reload"：避免 GitHub Pages 嘅 max-age=600 將舊檔由 HTTP cache 餵返嚟
+    fetch(e.request, { cache: "reload" }).then(net => {
+      if(net && net.status === 200){
+        const clone = net.clone();
+        caches.open(CACHE).then(c => c.put(e.request, clone));
+      }
+      return net;
+    }).catch(() =>
+      caches.match(e.request, {ignoreSearch:true})
+        // 2026-10-13：/hk-mbti/ 同 /hk-mbti/index.html 係兩條 key，ignoreSearch 唔會當佢哋同一份
+        // → 一定要兩條都試，否則一條舊咗就會 serve 舊 HTML（真機驗收症狀來源）
+        .then(c => c || caches.match("/hk-mbti/index.html", {ignoreSearch:true}))
+        .then(c => c || caches.match("/hk-mbti/", {ignoreSearch:true}))
+        .then(c => c || caches.match("/hk-mbti/offline.html"))
+        .then(c => c || (e.request.mode === "navigate"
+          ? new Response("暫時連唔到網絡，請檢查連線後再試。", {status:503, headers:{"Content-Type":"text/html;charset=utf-8"}})
+          : Response.error()))
+    )
   );
 });
