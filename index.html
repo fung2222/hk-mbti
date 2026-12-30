@@ -1242,8 +1242,9 @@ html.dk .ver-btn.ver-lit .ver-more { color:rgba(255,255,255,.75); border-top-col
   html.dt #type .article-guide,html.dt #letter .article-guide{margin-left:auto;margin-right:auto}
   html.dt .article-guide-body p,html.dt .article-guide-body li{font-size:18px;line-height:1.85}
   html.dt #socialArticle,html.dt #romanceArticle,html.dt #deepChapter{max-width:min(860px,var(--dt-w))}
-  html.dt #result:not(.hidden){display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);column-gap:36px;align-items:start;
-    grid-template-areas:"hero hero" "meta analysis" "card analysis" "btns analysis" "status analysis" "hint analysis" "scene scene" "cta cta" "note note"}
+  html.dt #result:not(.hidden){display:grid;grid-template-columns:minmax(280px,360px) minmax(200px,220px) minmax(0,1fr);column-gap:24px;align-items:start;align-content:start;
+    grid-template-rows:auto auto auto auto minmax(0,1fr);
+    grid-template-areas:"hero hero hero" "card meta analysis" "card btns analysis" "card status analysis" "card hint analysis" "scene scene scene" "cta cta cta" "note note note" "legal legal legal"}
   html.dt #result > .page-hero{grid-area:hero}
   html.dt #result > .text-center{grid-area:meta}
   html.dt #result > .mx-auto{grid-area:card;width:100%;max-width:360px;justify-self:center}
@@ -1255,6 +1256,7 @@ html.dk .ver-btn.ver-lit .ver-more { color:rgba(255,255,255,.75); border-top-col
   html.dt #result > .card.p-5{grid-area:scene}
   html.dt #result > .softbox{grid-area:cta}
   html.dt #result > p.text-center{grid-area:note}
+  html.dt #result > p.text-center + p.text-center{grid-area:legal}
   html.dt #qText{font-size:22px}
   html.dt .option{font-size:17px}
 }
@@ -1280,7 +1282,7 @@ html.dk .ver-btn.ver-lit .ver-more { color:rgba(255,255,255,.75); border-top-col
 /* ── 2026-11-22 Roy：平板（768–1023）都要兩欄；桌面結果頁分享卡 sticky、類型頁說明分兩欄 ── */
 @media (min-width:768px) and (max-width:1023.98px){
   html.dt #result:not(.hidden){display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);column-gap:22px;align-items:start;
-    grid-template-areas:"hero hero" "meta analysis" "card analysis" "btns analysis" "status analysis" "hint analysis" "scene scene" "cta cta" "note note"}
+    grid-template-areas:"hero hero" "meta analysis" "card analysis" "btns analysis" "status analysis" "hint analysis" "scene scene" "cta cta" "note note" "legal legal"}
   html.dt #result > .page-hero{grid-area:hero}
   html.dt #result > .text-center{grid-area:meta}
   html.dt #result > .mx-auto{grid-area:card;width:100%;max-width:290px;justify-self:center}
@@ -1290,6 +1292,9 @@ html.dk .ver-btn.ver-lit .ver-more { color:rgba(255,255,255,.75); border-top-col
   html.dt #result > .result-bleed{grid-area:analysis;margin:0}
   html.dt #result > .rf-list{grid-area:analysis;margin:0}
   html.dt #result > .card.p-5{grid-area:scene}
+  html.dt #result > .softbox{grid-area:cta}
+  html.dt #result > p.text-center{grid-area:note}
+  html.dt #result > p.text-center + p.text-center{grid-area:legal}
   html.dt #typeTabBasic:not(.hidden){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:start}
   html.dt #typeTabBasic > .article-guide,html.dt #typeTabBasic > #typeProsCons{grid-column:1/-1}
 }
@@ -1421,6 +1426,36 @@ html.dk .ver-btn.ver-lit .ver-more { color:rgba(255,255,255,.75); border-top-col
   html.dt .dt-nav-links{gap:22px;padding-left:20px}
   html.dt .dt-nav-links a,html.dt .dt-nav-links button{font-size:16px}
   html.dt .home-hero{column-gap:72px}
+}
+
+/* ── 2026-12-31 結果頁：預覽／分享／分析三欄，操作與回饋同屏完成 ── */
+@media (min-width:1024px){
+  html.dt #result > .mx-auto{margin:0;align-self:start}
+  html.dt #result #shareCardImg{border:1px solid var(--dt-line);border-radius:12px;box-shadow:none}
+  html.dt #result > .text-center{grid-area:meta;text-align:left;align-self:start;margin:0 0 4px}
+  html.dt #resultTaInline{display:block;font-size:32px;line-height:1.25;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+  html.dt #result > .text-center .text-xs{font-size:13px!important;line-height:1.6;color:var(--dt-muted);margin-top:8px}
+  html.dt #result > .mb-2{grid-area:btns;align-self:start;margin:0;padding:0}
+  html.dt #result > .mb-2::before{content:"分享你嘅結果";display:block;margin:0 0 12px;font-size:18px;line-height:1.4;font-weight:900;color:var(--ink)}
+  html.dt #result > .mb-2 > .grid{display:flex;flex-direction:column;gap:10px;width:100%;max-width:none;margin:0}
+  html.dt #result .share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.35;transition:background .18s ease-out,color .18s ease-out,border-color .18s ease-out,transform .18s ease-out}
+  html.dt #result .share-btn:hover{transform:translateY(-2px)}
+  html.dt #result .share-btn:active{transform:translateY(0)}
+  html.dt #result .share-btn:disabled{opacity:.48;cursor:wait;transform:none}
+  html.dt #result #shareResultBtn{order:-2;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  html.dt #result #shareResultBtn:hover{background:#40545C;border-color:#40545C;color:#FAF7F0}
+  html.dt #result #downloadCardBtn{order:-1;background:var(--soft);border-color:var(--dt-line);color:var(--ink)}
+  html.dt #result #shareLinkBtn{order:0;background:transparent;border-color:transparent;color:var(--dt-muted)}
+  html.dt #result #shareLinkBtn:hover{background:transparent;border-color:var(--dt-line);color:var(--ink)}
+  html.dt #shareStatus:not(:empty){margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--dt-line);text-align:left;font-size:14px!important;line-height:1.6;color:var(--ink)}
+  html.dt #shareStatus.is-error:not(:empty){color:var(--accent)}
+  html.dt #shareHint{margin:16px 0 0;padding:0;text-align:left;font-size:13px!important;line-height:1.65;color:var(--dt-muted)}
+  html.dt #shareHint:empty{margin:0}
+  html.dt #result .rf-list::before{content:"繼續睇你嘅分析";display:block;padding:0 18px 18px;font-size:26px;line-height:1.35;font-weight:900;color:var(--ink)}
+  html.dt #result .rf-item:hover{background:rgba(196,219,224,.25)}
+}
+@media (min-width:1440px){
+  html.dt #result:not(.hidden){column-gap:32px}
 }
 </style>
 
@@ -1630,6 +1665,7 @@ html.dk.dt .hub-mode-switch,html.dk.dt .type-tab-switch{background:rgba(34,53,60
 html.dk.dt .hub-mode-btn.is-on{background:#26363C}
 html.dk.dt #qCard,html.dk.dt #typeTabBasic > .card,html.dk.dt #typeProsCons{border-color:var(--dt-line)}
 html.dk.dt #result .rf-item:hover{background:rgba(221,237,240,.06)}
+html.dk.dt #result #shareResultBtn:hover{background:#D9B26A;color:#12161C;border-color:#D9B26A}
 html.dk.dt .home-acc-go{color:#D8C69E}
 
 
@@ -2986,13 +3022,13 @@ MBTI（Myers-Briggs Type Indicator）源自心理學家 <b>榮格（Carl Jung）
  <img id="shareCardImg" class="w-full rounded-2xl shadow-lg" alt="分享卡" style="display:none;">
  </div>
  <div class="mb-2 px-1">
- <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto">
+ <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto" role="group" aria-label="分享你嘅結果">
  <button type="button" id="downloadCardBtn" onclick="downloadCard()" class="share-btn py-2.5 px-1 rounded-xl text-[14px] font-bold leading-tight"><svg class="rbtn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11"/><path d="M7.5 10l4.5 4.5L16.5 10"/><path d="M4.5 19.5h15"/></svg>儲存圖片</button>
  <button type="button" id="shareResultBtn" onclick="shareResult()" class="share-btn py-2.5 px-1 rounded-xl text-[14px] font-bold leading-tight"><svg class="rbtn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 12.5v7h13v-7"/></svg>分享圖片</button>
- <button type="button" onclick="shareLinkOnly()" class="share-btn py-2.5 px-1 rounded-xl text-[14px] font-bold leading-tight"><svg class="rbtn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 13.8a3.6 3.6 0 005.4.4l2.6-2.6a3.7 3.7 0 10-5.2-5.2l-1.2 1.2"/><path d="M13.8 10.2a3.6 3.6 0 00-5.4-.4l-2.6 2.6a3.7 3.7 0 105.2 5.2l1.2-1.2"/></svg>分享網址</button>
+ <button type="button" id="shareLinkBtn" onclick="shareLinkOnly()" class="share-btn py-2.5 px-1 rounded-xl text-[14px] font-bold leading-tight"><svg class="rbtn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 13.8a3.6 3.6 0 005.4.4l2.6-2.6a3.7 3.7 0 10-5.2-5.2l-1.2 1.2"/><path d="M13.8 10.2a3.6 3.6 0 00-5.4-.4l-2.6 2.6a3.7 3.7 0 105.2 5.2l1.2-1.2"/></svg>分享網址</button>
  </div>
  </div>
- <div id="shareStatus" class="text-[10px] text-gray-500 mt-1 text-center px-2"></div>
+ <div id="shareStatus" class="text-[10px] text-gray-500 mt-1 text-center px-2" role="status" aria-live="polite" aria-atomic="true"></div>
  <div id="shareHint" class="text-[10px] text-gray-400 mt-2 text-center px-3 leading-relaxed mb-4"></div>
 
  <div class="rf-list" id="resultFolders">
@@ -5599,6 +5635,7 @@ await generateCardImage();
  }
 const img2 = $("shareCardImg");
 if(!img2 || !img2.src || !img2.src.startsWith("data:")){
+setShareStatus("圖片生成失敗，請再試一次。", "error");
 appNotice("圖片生成失敗", "請稍後再試一次。");
 return;
  }
@@ -5608,7 +5645,7 @@ a.download = img2.dataset.downloadName || "港式MBTI.png";
 document.body.appendChild(a);
 a.click();
 document.body.removeChild(a);
-setShareStatus(" 圖片已下載！");
+setShareStatus("圖片已下載，可以喺下載資料夾搵到。", "success");
 };
 
 // ====================== Generate Card as Image (real PNG) ======================
@@ -5737,7 +5774,7 @@ renderCardBody(ctx, t, canvas);
 setCardLoading(false);
  }).catch(function(e){
 setCardLoading(false);
-setShareStatus("分享卡生成失敗，請再試一次。");
+setShareStatus("分享卡生成失敗，請再試一次。", "error");
 return null;
  });
 };
@@ -5905,7 +5942,7 @@ list.unshift(record);
 list = list.slice(0, 5);
 localStorage.setItem("hkmbti_history", JSON.stringify(list));
 try{ recordTypeStat(window.lastResult); }catch(e){}
-setShareStatus(" 已儲存（最近 5 次）");
+setShareStatus("測試結果已儲存（最近 5 次）。");
 try{ loadHistory(); }catch(e){}
 };
 
@@ -6000,10 +6037,20 @@ return '<div class="hk-stats-item" style="--tc:' + color + ';--tc-dk:' + accent 
 '</div>';
 }).join("");
 };
-window.setShareStatus = function(msg){
+window.setShareStatus = function(msg, tone){
 const el = $("shareStatus");
-if(el) el.innerText = msg;
-setTimeout(() => { if(el) el.innerText = ""; }, 3000);
+if(!el) return;
+clearTimeout(window._shareStatusTimer);
+el.innerText = msg;
+el.dataset.tone = tone || "info";
+el.classList.toggle("is-error", el.dataset.tone === "error");
+// 桌面操作同預覽並排，回饋留到下一個動作；手機維持原本 3 秒提示。
+if(document.documentElement.classList.contains("dt")) return;
+window._shareStatusTimer = setTimeout(() => {
+el.innerText = "";
+el.removeAttribute("data-tone");
+el.classList.remove("is-error");
+}, 3000);
 };
 
 window.generateResultText = function(){
@@ -6027,6 +6074,7 @@ await generateCardImage();
  }
 const img2 = $("shareCardImg");
 if(!img2 || !img2.src || !img2.src.startsWith("data:")){
+setShareStatus("圖片生成失敗，請再試一次。", "error");
 appNotice("圖片生成失敗", "請稍後再試一次。");
 return;
  }
@@ -6037,7 +6085,7 @@ a.download = img2.dataset.downloadName || `我的港式MBTI.png`;
 document.body.appendChild(a);
 a.click();
 document.body.removeChild(a);
-setShareStatus(" 圖片已下載！");
+setShareStatus("圖片已下載，可以喺下載資料夾搵到。", "success");
 };
 
 function wrapText(ctx, text, maxWidth, lineHeight){
@@ -6068,6 +6116,8 @@ const el = $("shareHint");
 if(!el) return;
 if(window.isIOS()){
 el.innerHTML = " iPhone 提示：系統 Share 有時只送網址。想出圖最穩係 <b>長按圖片 → 儲存圖像</b>，再開 WhatsApp / IG 相簿揀圖。Android 多數可以直接「分享圖片」。";
+ } else if(document.documentElement.classList.contains("dt")){
+el.innerHTML = "「分享圖片」會叫起系統分享；如瀏覽器唔支援，會自動儲存圖片並 copy 文案。";
  } else {
 el.innerHTML = "";
  }
@@ -6093,24 +6143,34 @@ const text = window.lastResult
 try{
 if(navigator.share){
 await navigator.share({ title: "港式 MBTI", text: text, url: shareUrl });
-setShareStatus(" 已分享網址");
+setShareStatus("網址已分享。", "success");
 return;
  }
  }catch(e){
-if(e && e.name === "AbortError") return;
+if(e && e.name === "AbortError"){
+setShareStatus("已取消分享，可以隨時再試。");
+return;
+ }
  }
 try{
 if(navigator.clipboard) await navigator.clipboard.writeText(text);
 else fallbackCopy(text);
-setShareStatus(" 網址已 copy，可貼去 WhatsApp");
+setShareStatus("網址已複製，可以貼去 WhatsApp。", "success");
  }catch(e2){
 fallbackCopy(text);
+setShareStatus("網址已複製，可以貼去 WhatsApp。", "success");
  }
 };
 
 window.shareResult = async function(){
 if(!window.lastResult){ appNotice("目前沒有可分享的結果"); return; }
-
+const shareBtn = $("shareResultBtn");
+if(shareBtn && shareBtn.disabled) return;
+if(shareBtn){
+shareBtn.disabled = true;
+shareBtn.setAttribute("aria-busy", "true");
+}
+try{
 let img = $("shareCardImg");
 if(!img || !img.src || !img.src.startsWith("data:")){
 try{ await generateCardImage(); }catch(e){}
@@ -6151,10 +6211,13 @@ const attempts = window.isIOS()
 for(const payload of attempts){
 try{
 await navigator.share(payload);
-setShareStatus(payload.files ? " 已叫起分享（請揀 WhatsApp / 訊息）" : " 已分享");
+setShareStatus(payload.files ? "已叫起系統分享，請揀 WhatsApp、訊息或其他 App。" : "已分享。", "success");
 return;
  }catch(e){
-if(e && e.name === "AbortError") return; // 用戶取消
+if(e && e.name === "AbortError"){
+setShareStatus("已取消分享，圖片仍喺預覽，可以隨時再試。");
+return;
+ } // 用戶取消
  // 試下一個 payload
  }
  }
@@ -6164,10 +6227,13 @@ if(e && e.name === "AbortError") return; // 用戶取消
 if(navigator.share){
 try{
 await navigator.share({ title: "我嘅港式 MBTI", text: caption, url: shareUrl });
-setShareStatus(" 呢部機只支援分享網址；要出圖請「儲存圖片」或長按圖片");
+setShareStatus("呢部機只支援分享網址；要出圖請用「儲存圖片」。", "success");
 return;
  }catch(e){
-if(e && e.name === "AbortError") return;
+if(e && e.name === "AbortError"){
+setShareStatus("已取消分享，圖片仍喺預覽，可以隨時再試。");
+return;
+ }
  }
  }
 
@@ -6186,10 +6252,19 @@ await navigator.clipboard.writeText(caption);
  } else {
 fallbackCopy(caption);
  }
-setShareStatus(" 已嘗試儲存圖片 + copy 文案。iPhone 若無下載，請長按圖片 → 儲存圖像");
+setShareStatus(window.isIOS()
+? "已嘗試儲存圖片並 copy 文案。若無下載，請長按圖片 → 儲存圖像"
+: "瀏覽器唔支援直接分享圖片：已儲存圖片並 copy 文案。", "success");
  }catch(e2){
+setShareStatus("未能完成分享。請先儲存圖片，再傳送。", "error");
 appNotice("分享失敗", "請長按結果圖片儲存，再以 WhatsApp 傳送。");
  }
+}finally{
+if(shareBtn){
+shareBtn.disabled = false;
+shareBtn.removeAttribute("aria-busy");
+}
+}
 };
 
 

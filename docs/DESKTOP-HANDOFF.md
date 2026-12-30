@@ -1,6 +1,6 @@
 # 桌面／平板版 — 現行交接
 
-> 更新：2026-12-31 · 桌面層 v3.2（介面精修） · 最近 UI commit `ae89709`
+> 更新：2026-12-31 · 桌面層 v3.2（結果頁＋分享流程） · 最近 UI commit 以 `git log` 為準
 > 目的：接手嘅人睇完就明白現況、鐵律、CSS 結構同點驗證。舊版本史用 `git log` 查。
 
 Live：<https://fung2222.github.io/hk-mbti/>
@@ -33,7 +33,7 @@ Live：<https://fung2222.github.io/hk-mbti/>
 
 | 位置 | 內容 |
 |---|---|
-| `index.html` → `<style id="desktop-layer">` | 桌面／平板排版；最尾 `2026-12-30 UI 精修` 段係最新覆寫 |
+| `index.html` → `<style id="desktop-layer">` | 桌面／平板排版；主頁精修段之後嘅 `2026-12-31 結果頁` 段係最新結果頁覆寫 |
 | `index.html` → `<style id="dark-layer">` | 黑夜覆蓋；最尾 `2026-12-30 桌面 UI 精修` 只補色 |
 | `index.html` → `<style id="desktop-mode-fix">` | `.dm` 專用，唔好改 |
 | `index.html` → `<nav id="dtNav">` | 桌面導覽，6 個入口帶 `data-nav` |
@@ -100,8 +100,13 @@ html.dt #app > section#dims{max-width:var(--dt-read)}
 - `#test` 用 `--dt-read`；`#qCard` 32px padding、細邊、無陰影；題目 26px／1.55 行高，選項 18px、12px 圓角。
 - `#qProgress` 16px，progress bar 8px；上一步掣最少 44px 高。
 - 結果頁功能列表用細線分段，hover 只加淡色，唔再逐項加卡。
-- 類型頁基本資料同強弱項保留細邊；桌面 ≥1280 攻略文兩欄，結果頁分享卡 sticky。
+- ≥1024 結果頁係「分享卡預覽｜型號＋分享動作｜分析入口」三欄；型號 32px，分析入口標題 26px，預覽 sticky。
+- 桌面分享動作直排：「分享圖片」主 CTA →「儲存圖片」次 CTA →「分享網址」低強調；手機維持原本三掣橫排同次序。
+- 系統支援時用真 PNG `File` 叫起 `navigator.share`；唔支援就自動下載＋copy 文案。取消、成功、fallback、生成失敗都有 `#shareStatus` 回饋，桌面保留至下一個動作，手機 3 秒清空；`aria-live="polite"`、`aria-busy` 同防重複分享唔好刪。
+- 分享卡 canvas 仍係 720×1280，呢輪冇改內容或座標。
 - 平板結果頁（分享卡＋分析入口）同類型頁（資料卡＋性格刻度）保留兩欄。
+- 結果頁 `.text-center` 會同時中分型號摘要同兩個頁尾 `<p>`；桌面／平板必須用 `p.text-center` 同 `p.text-center + p.text-center` 分開 `note`／`legal` grid area，否則會同格重疊。
+- 類型頁基本資料同強弱項保留細邊；桌面 ≥1280 攻略文兩欄。
 
 ---
 
@@ -153,6 +158,7 @@ node tools/desktop_layout_test.js
 node tools/desktop_gate_test.js
 python3 tools/preflight.py
 python tools/desktop_render_test.py
+node tools/ui/share_flow_test.js
 python tools/mobile_zero_impact.py
 SHIP_DRY=1 sh tools/ship.sh x
 ```
@@ -173,12 +179,14 @@ sh tools/ship.sh "msg"
 
 11 組閘全綠先會 commit＋push。手機像素對比基準係「現行 `index.html` 剝走桌面層」，唔係舊版 v2.0.0；Windows 42 張入面少量 1–8 pixel 浮動屬已知雜訊。
 
+結果頁真 Chrome 測試要先設定 `window.lastResult` 同 `window._cardMeta`，並等 `#shareCardImg` 真正 visible；只叫 `renderResult()` 唔會設定分享卡狀態。審計舊紀錄時亦唔好用 `#view=0` 自動開一次、再手動 `viewHistoryResult(0)` 開第二次，否則兩次生成會競爭，截圖可能影到 loading。
+
 ---
 
 ## 11. 2026-12-31 驗收狀態
 
-- `ae89709` 已推送，live 內容 md5 一致。
-- 11 組出貨閘全綠，真 Chrome 幾何 127 項通過。
-- 主 CTA、導覽、答題前進實試正常，零 console error、零 404。
-- 手機 42 張像素圖中 4 張有 1–5 pixel 浮動，符合已知 Windows 雜訊範圍。
+- 本輪 11 組出貨閘全綠；30 個 jsdom UI 測試檔；分享流程 13／13；結果頁真 Chrome 聚焦檢查 18 項通過。
+- 1024／1280／1440／1920 三欄、768 平板分行、日夜對比、下載、系統 PNG 分享、下載＋copy fallback、取消同錯誤回饋均實試；零 console error、零 404。
+- 最新 commit 同 live md5 以出貨閘實際輸出為準，唔再喺文件預寫會過時嘅 hash。
+- 手機 42 張像素圖尺寸完全一致；2 張分別有 2／13 個抗鋸齒 pixel 差異，逐點核實 RGB 只爭 1–2 級，冇位置或排版改變。
 - 今輪冇改題目、計分、語音、Billing 或手機排版。

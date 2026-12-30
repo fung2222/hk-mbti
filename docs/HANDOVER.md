@@ -19,14 +19,14 @@
 | 商店標題 | 港式 MBTI · 廣東話 16型人格測試（2026-12-22 repo 記錄已送審；唔好改成淨「16型人格測試」） |
 | 聯絡／登入 | fung22222@gmail.com |
 | 技術 | 單一 `index.html` SPA＋`record.html`／`stats.html`／`privacy.html`；GitHub Pages＋Service Worker |
-| 最近 UI 出貨 | `ae89709 feat: 優化桌面及平板介面排版` |
+| 最近 UI 出貨 | 桌面結果頁三欄＋分享流程（本輪；commit 以 `git log` 為準） |
 
 ### 最近驗收（2026-12-31）
 
-- `ae89709` 已推送；live `index.html` 第 5 次 poll 同步，md5 `fea2d97bfb4ac701014c72056ace9a11`；`sw.js` md5 `fe8717c7d55d680a0f802f87da429393`。
-- 11 組出貨閘全綠；29 個 jsdom UI 測試檔；真 Chrome 幾何 127 項通過。
-- 主 CTA、導覽、答第 1 題入第 2 題已實試；零 console error、零 404。
-- 手機像素測試 42 張中 4 張有 1–5 pixel 差異，屬已知 Windows 渲染浮動；冇改手機排版。
+- 本輪 11 組出貨閘全綠；30 個 jsdom UI 測試檔；分享流程 13／13；結果頁真 Chrome 聚焦檢查 18 項通過。
+- 1024／1280／1440／1920 三欄、768 平板分行、日夜對比、下載、系統 PNG 分享、下載＋copy fallback、取消同錯誤回饋均實試；零 console error、零 404。
+- 最新 commit 同 live md5 以出貨閘實際輸出為準，唔再喺文件預寫會過時嘅 hash。
+- 手機 42 張像素圖尺寸完全一致；2 張分別有 2／13 個抗鋸齒 pixel 差異，逐點核實 RGB 只爭 1–2 級，冇位置或排版改變。
 
 ---
 
@@ -49,7 +49,8 @@
 - 主頁維持 16 型橫向滑輪做視覺主角；新版減少卡框，改用細分隔線、淺藍綠分段、統一標題同較清楚嘅字級層級。
 - 測試版本、港式日常情景、香港分佈同探索更多重新拉齊間距；日頭同黑夜模式都有對應補色。
 - 答題同測前資料頁收返合適閱讀寬度；大桌面 `--dt-read` 最闊 840px，題目 26px、選項 18px。
-- 平板維持獨立排版，唔係放大的手機；結果頁／類型頁保留原有兩欄設計。
+- ≥1024 結果頁改成「分享卡預覽｜型號＋分享動作｜分析入口」三欄；分享動作直排為系統分享、下載、網址，成功／取消／fallback／錯誤都有即場回饋。手機三掣橫排同 720×1280 分享卡不變。
+- 平板維持獨立排版，唔係放大的手機；結果頁／類型頁保留原有兩欄設計，頁尾評分連結同免責聲明已拆返獨立行，唔再同型號摘要重疊。
 - 桌面內頁覆寫要用 `html.dt #app > section#test` 呢類完整 selector。舊 `html.dt #app > section:not(#home)` specificity 較高，單寫 `html.dt #test` 會輸。
 - 手機 `<768` 冇改；桌面規則必須包 media query 並以 `html.dt` 開頭。
 
@@ -151,7 +152,7 @@ python3 tools/audit_inner.py       # 內頁
 **核心工具**
 
 - `tools/ship.sh`：唯一出貨入口。
-- `tools/ui/*_test.js`＋`tools/ui/run.sh`：正式 jsdom 回歸測試。
+- `tools/ui/*_test.js`＋`tools/ui/run.sh`：正式 jsdom 回歸測試；`share_flow_test.js` 覆蓋系統 PNG 分享、下載＋copy fallback、取消、錯誤、live region 同防重複互動。
 - `tools/ui/button_audit.js`：保留嘅手動診斷；2026-12-31 實跑四頁 280 個按鈕無錯。
 - `tools/question_audit.js`、`voice_test.js`：題庫同語音守門。
 - `tools/desktop_render_test.py`：真 Chrome 幾何。

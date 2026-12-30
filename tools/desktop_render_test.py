@@ -399,6 +399,73 @@ async def run():
               bool(sp5) and sp5["n"] == 2 and float((sp5["marB"] or "0px").replace("px","")) >= 16, str(sp5))
         await _c5.close()
 
+        # 2026-12-31：桌面結果頁係「預覽｜分享｜分析」三欄。
+        # 唔只睇 CSS：逐個寬度量真位置、首屏可見、行動次序、對比同回饋。
+        for _w in (1024, 1280, 1440, 1920):
+            _cr, _pr, _er = await page(_w, 900, _w, 900)
+            await _pr.evaluate("(r)=>{ window.lastResult=r.mbti; window._cardMeta={version:r.version,totalQ:r.totalQ}; window.renderResult(r); window.show('result'); return window.generateCardImage(); }", RESULT_FIX)
+            await _pr.locator("#shareCardImg").wait_for(state="visible", timeout=15000)
+            await _pr.wait_for_timeout(350)
+            _rg = await _pr.evaluate("""() => {
+              const R=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return {x:r.left,y:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height};};
+              return {card:R('#shareCardImg'),meta:R('#result > .text-center'),actions:R('#result > .mb-2'),folders:R('#resultFolders'),
+                share:R('#shareResultBtn'),download:R('#downloadCardBtn'),link:R('#shareLinkBtn'),
+                cta:R('#result > .softbox'),note:R('#result > p.text-center'),legal:R('#result > p.text-center + p.text-center'),
+                metaSize:parseFloat(getComputedStyle(document.getElementById('resultTaInline')).fontSize),
+                sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth};
+            }""")
+            check("%d: 結果頁三欄次序＝預覽｜分享｜分析" % _w,
+                  _rg["card"]["r"] <= _rg["meta"]["x"] + 1 and _rg["actions"]["x"] >= _rg["card"]["r"] - 1
+                  and _rg["folders"]["x"] >= _rg["actions"]["r"] - 1, str(_rg))
+            check("%d: 分享動作直排＝系統分享→下載→網址，全部喺首屏" % _w,
+                  _rg["share"]["y"] < _rg["download"]["y"] < _rg["link"]["y"] and _rg["link"]["b"] <= 884, str(_rg))
+            check("%d: 型號摘要 ≥28px、分析同預覽頂線對齊、冇橫向捲軸" % _w,
+                  _rg["metaSize"] >= 28 and abs(_rg["folders"]["y"] - _rg["card"]["y"]) <= 2 and _rg["sw"] <= _rg["cw"], str(_rg))
+            check("%d: 結果頁兩段頁尾分行並置於再測 CTA 後" % _w,
+                  _rg["cta"]["b"] <= _rg["note"]["y"] + 1 and _rg["note"]["b"] <= _rg["legal"]["y"] + 1, str(_rg))
+            check("%d: 結果頁真 Chrome 零 JS error" % _w, not _er, _er[:1])
+            if _w == 1440:
+                for _mode in ("light", "dark"):
+                    await _pr.evaluate("m=>document.documentElement.classList.toggle('dk',m==='dark')", _mode)
+                    await _pr.wait_for_timeout(250)  # 等 180ms 按鈕顏色 transition 完成先量對比
+                    _bc = await _pr.evaluate("""() => {
+                      const nums=v=>(v.match(/[0-9.]+/g)||[]).map(Number);
+                      const fg=s=>getComputedStyle(document.querySelector(s)).color;
+                      const bg=s=>{const v=getComputedStyle(document.querySelector(s)).backgroundColor,n=nums(v);
+                        return (v==='transparent'||(n.length>3&&n[3]===0))?getComputedStyle(document.body).backgroundColor:v;};
+                      const rgb=v=>nums(v).slice(0,3);
+                      const lum=c=>{const q=c.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*q[0]+0.7152*q[1]+0.0722*q[2];};
+                      const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+                      return ['#shareResultBtn','#downloadCardBtn','#shareLinkBtn'].map(s=>({id:s,fg:fg(s),bg:bg(s),cr:cr(rgb(fg(s)),rgb(bg(s)))}));
+                    }""")
+                    check("結果頁 %s：三個分享動作對比 ≥4.5" % _mode,
+                          all(x["cr"] >= 4.5 for x in _bc), str(_bc))
+                await _pr.evaluate("setShareStatus('真 Chrome 回饋','success')")
+                await _pr.wait_for_timeout(3100)
+                _persist = await _pr.evaluate("document.getElementById('shareStatus').innerText")
+                check("結果頁桌面：操作回饋 3 秒後仍保留", _persist == "真 Chrome 回饋", _persist)
+                await _pr.locator("#resultFolders .rf-item").first.click()
+                await _pr.wait_for_timeout(300)
+                _entered = await _pr.evaluate("!document.getElementById('type').classList.contains('hidden') && document.getElementById('typeBig').textContent.trim() === 'INFP'")
+                check("結果頁主要分析入口實撳可進入正確人格頁", _entered)
+            await _cr.close()
+
+        _ct, _pt, _et = await page(768, 1024, 768, 1024, True)
+        await _pt.evaluate("(r)=>{ window.lastResult=r.mbti; window._cardMeta={version:r.version,totalQ:r.totalQ}; window.renderResult(r); window.show('result'); return window.generateCardImage(); }", RESULT_FIX)
+        await _pt.locator("#shareCardImg").wait_for(state="visible", timeout=15000)
+        await _pt.wait_for_timeout(350)
+        _tg = await _pt.evaluate("""() => {
+          const R=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return {y:r.top,b:r.bottom};};
+          return {meta:R('#result > .text-center'),card:R('#shareCardImg'),cta:R('#result > .softbox'),
+            note:R('#result > p.text-center'),legal:R('#result > p.text-center + p.text-center'),
+            sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth};
+        }""")
+        check("768: 結果頁摘要／分享卡／頁尾各自分行、冇橫向捲軸",
+              _tg["meta"]["b"] <= _tg["card"]["y"] + 1 and _tg["cta"]["b"] <= _tg["note"]["y"] + 1
+              and _tg["note"]["b"] <= _tg["legal"]["y"] + 1 and _tg["sw"] <= _tg["cw"], str(_tg))
+        check("768: 結果頁真 Chrome 零 JS error", not _et, _et[:1])
+        await _ct.close()
+
         # 2026-10-06 Roy 報「色調太淺好難睇」：關於頁「本站廣東話版」卡唔係 .card，
         # 黑夜模式蓋唔到佢個淺忌廉漸變 -> 卡內文字變淺 = 淺字淺底（實測對比 1.2）。
         _c6, _p6, _e6 = await page(390, 844, 390, 844, True)
