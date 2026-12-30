@@ -1308,6 +1308,120 @@ html.dk .ver-btn.ver-lit .ver-more { color:rgba(255,255,255,.75); border-top-col
   html.dt{--dt-w:min(1440px,calc(100% - 112px))}
   html.dt .home-type-reel .hub-type-card{flex-basis:220px;width:220px;font-size:38px}
 }
+
+/* ── 2026-12-30 UI 精修：少卡框、統一字級、集中答題閱讀寬度 ── */
+@media (min-width:768px){
+  html.dt{
+    --dt-mint-500:oklch(85.5% .035 211);--dt-mint-300:oklch(92.5% .025 211);
+    --dt-section-bg:var(--dt-mint-300);--dt-section-bg-strong:var(--dt-mint-500);
+    --dt-line:rgba(32,55,62,.17);--dt-muted:#52636a;--dt-scene-surface:var(--dt-section-bg)
+  }
+  html.dt,html.dt body,html.dt #dtFoot{background:#f3f6f4}
+  html.dt #dtNav{background:rgba(250,247,240,.92);border-bottom-color:var(--dt-line)}
+  html.dt .dt-nav-brand span{font-size:19px}
+  html.dt .dt-nav-cta,html.dt .dt-cta-gold{border-radius:10px}
+  html.dt button:focus-visible,html.dt a:focus-visible,html.dt [role="button"]:focus-visible{outline:3px solid #4E86B0;outline-offset:3px}
+
+  html.dt #app .home-hero-copy p{font-size:20px!important;line-height:1.8;color:var(--dt-muted)}
+  html.dt #dtTypeRows span{font-size:13px;color:#65552f}
+  html.dt .home-type-reel{gap:6px}
+  html.dt .home-type-reel .hub-type-card{transition:transform .18s ease-out}
+
+  html.dt #homeBelow{margin-top:0;padding-top:40px;border-top:1px solid var(--dt-line)}
+  html.dt #app #homeBelow > .text-xs:first-child,
+  html.dt #app .scenes-head > .text-xs:first-child,
+  html.dt #app .home-acc-label,
+  html.dt #app #hk-stats .hk-stats-head > .text-xs{font-size:28px!important;line-height:1.35;letter-spacing:0;color:var(--ink)}
+  html.dt .ver-sub{font-size:16px;line-height:1.7;color:var(--dt-muted);margin:-8px 0 24px}
+  html.dt #versionList{gap:16px}
+  html.dt .ver-btn{border-width:1px;border-radius:12px;box-shadow:none;justify-content:flex-start;transition:transform .18s ease-out}
+  html.dt .ver-btn[data-ver="life"],html.dt .ver-btn[data-ver="advanced"],
+  html.dt .ver-btn[data-ver="bb"],html.dt .ver-btn[data-ver="record"]{background:rgba(255,255,255,.62);border-color:var(--dt-line)}
+  html.dt .ver-btn[data-ver="life"]{border-color:#B98B33}
+  html.dt .ver-btn[data-ver="record"]{justify-content:center}
+  html.dt .ver-btn:hover{transform:translateY(-2px)}
+  html.dt .ver-btn .ver-more{font-size:14px;line-height:1.75;color:var(--dt-muted);margin-top:12px;padding-top:12px}
+  html.dt .ver-chev{background:transparent;color:#766742}
+  html.dt .ver-btn .ver-hint{border-radius:8px;background:var(--gold);box-shadow:none}
+
+  html.dt .scenes-bleed{padding:64px 0;background:var(--dt-scene-surface)}
+  html.dt #app .scenes-head > .text-sm{font-size:17px;color:var(--dt-muted)}
+  html.dt .scenes-grid{gap:0;border-top:1px solid var(--dt-line);border-bottom:1px solid var(--dt-line)}
+  html.dt .scene-cell{padding:28px 24px;border:0;border-radius:0;background:transparent}
+  html.dt .scene-name{font-size:20px}
+  html.dt .scene-sub{font-size:16px;color:var(--dt-muted)}
+  html.dt #homeSecLine{display:none}
+
+  html.dt #hk-stats:not(.hidden){padding:64px 0 8px}
+  html.dt #hk-stats .hk-stats-sub{font-size:16px;color:var(--dt-muted);margin:8px 0 28px}
+  html.dt #hk-stats .hk-stats-list{gap:0;border-top:1px solid var(--dt-line);border-bottom:1px solid var(--dt-line)}
+  html.dt #hk-stats .hk-stats-item{padding:22px 24px;border:0;border-radius:0;background:transparent}
+  html.dt #hk-stats .hk-stats-name{font-size:17px}
+  html.dt #hk-stats .hk-stats-pct{font-size:22px}
+  html.dt #hk-stats .hk-stats-est{font-size:13px;color:var(--dt-muted)}
+  html.dt #hk-stats .hk-stats-cta{font-size:15px}
+  html.dt #home #hk-stats + div.mb-4{padding-top:80px;padding-bottom:64px}
+
+  html.dt .home-acc{gap:0;border-top:1px solid var(--dt-line);border-bottom:1px solid var(--dt-line);background:transparent}
+  html.dt .home-acc-label{margin-bottom:24px}
+  html.dt .home-acc-item{padding:26px 22px;border:0;border-top:1px solid var(--dt-line);border-radius:0;background:transparent}
+  html.dt .home-acc-title{font-size:19px}
+  html.dt .home-acc-desc{font-size:16px;color:var(--dt-muted)}
+  html.dt .home-acc-go{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;border:0;border-bottom:1px solid currentColor;border-radius:0;background:none;font-size:15px}
+
+  html.dt #app > section#profile,html.dt #app > section#test,html.dt #app > section#about,html.dt #app > section#method,
+  html.dt #app > section#privacy,html.dt #app > section#upgrade,html.dt #app > section#dims{max-width:var(--dt-read)}
+  html.dt #app > section:not(#home) .page-hero{padding:24px 28px;border:1px solid var(--dt-line);border-radius:12px;background:var(--dt-section-bg)}
+  html.dt .page-hero-row h1{font-size:26px;color:var(--ink)}
+  html.dt .page-back{min-height:44px;color:#40545C}
+  html.dt .page-hero-sub{font-size:15px;color:var(--dt-muted);opacity:1}
+  html.dt .hub-mode-switch,html.dt .type-tab-switch{background:rgba(196,219,224,.42)}
+  html.dt .hub-mode-btn.is-on{background:#f3f6f4;box-shadow:none}
+
+  html.dt #profile .wiz-step{max-width:560px;margin:0 auto}
+  html.dt #profile .wiz-step h2{font-size:26px;line-height:1.45}
+  html.dt #profile .wiz-sub{font-size:16px!important;line-height:1.7}
+  html.dt #profile .wiz-dots{margin-bottom:32px}
+  html.dt #profile .btn-gold{min-height:52px;font-size:17px!important}
+
+  html.dt #test{padding-top:32px}
+  html.dt #qProgress{font-size:16px!important;color:var(--dt-muted)}
+  html.dt #test .progress-bar{height:8px;margin-bottom:28px}
+  html.dt #qCard{padding:32px;border:1px solid var(--dt-line);border-radius:16px;box-shadow:none}
+  html.dt #qText{font-size:26px!important;line-height:1.55;margin-bottom:24px}
+  html.dt #qOptions{gap:12px}
+  html.dt #test .option{font-size:18px;padding:18px 20px;border-radius:12px}
+  html.dt #prevBtn{min-height:44px;font-size:16px!important}
+
+  html.dt #typeTabBasic > .card,html.dt #typeProsCons{border:1px solid var(--dt-line);box-shadow:none}
+  html.dt #typeTabBasic > .card{font-size:18px;line-height:1.8}
+  html.dt #result .rf-list{border-top:1px solid var(--dt-line);border-bottom:1px solid var(--dt-line)}
+  html.dt #result .rf-item{min-height:96px;padding:20px 18px}
+  html.dt #result .rf-item:hover{background:rgba(196,219,224,.25)}
+  html.dt #result .rf-t{font-size:20px}
+  html.dt #result .rf-d{font-size:15px;line-height:1.6}
+  html.dt #result .rf-k,html.dt #result .rf-go{font-size:13px}
+  html.dt .softbox{border-color:var(--dt-line);box-shadow:none}
+}
+
+@media (min-width:768px) and (max-width:1023.98px){
+  html.dt .scene-cell:nth-child(even),html.dt #hk-stats .hk-stats-item + .hk-stats-item{border-left:1px solid var(--dt-line)}
+  html.dt .scene-cell{border-bottom:1px solid var(--dt-line)}
+  html.dt #hk-stats .hk-stats-list{gap:0}
+}
+
+@media (min-width:1024px){
+  html.dt .dt-nav-links{padding-left:12px}
+  html.dt .scene-cell + .scene-cell,html.dt #hk-stats .hk-stats-item + .hk-stats-item{border-left:1px solid var(--dt-line)}
+  html.dt .home-acc-item{border-top:0}
+  html.dt .home-acc-item + .home-acc-item{border-left:1px solid var(--dt-line)}
+}
+
+@media (min-width:1280px){
+  html.dt .dt-nav-links{gap:22px;padding-left:20px}
+  html.dt .dt-nav-links a,html.dt .dt-nav-links button{font-size:16px}
+  html.dt .home-hero{column-gap:72px}
+}
 </style>
 
 
@@ -1496,6 +1610,27 @@ html.dk.dt .dt-foot-in,html.dk.dt .dt-foot-links a,html.dk.dt .dt-foot-links but
 html.dk.dt #app .home-hero-copy p{color:#A79E92}
 html.dk.dt #dtTypeRows span{color:#C0A87A}
 html.dk.dt .dt-cta-ghost:hover{color:#C0A87A}
+
+/* 2026-12-30 桌面 UI 精修：只補色，排版繼續由 desktop-layer 負責 */
+html.dk.dt{--dt-section-bg:#1B2930;--dt-section-bg-strong:#22353C;--dt-scene-surface:#1B2930;
+  --dt-line:rgba(221,237,240,.16);--dt-muted:#B5C0C4}
+html.dk.dt,html.dk.dt body,html.dk.dt #dtFoot{background:var(--paper)}
+html.dk.dt #dtNav{background:rgba(18,22,28,.94);border-bottom-color:var(--dt-line)}
+html.dk.dt #app .home-hero-copy p,html.dk.dt .ver-sub,html.dk.dt .ver-btn .ver-more,
+html.dk.dt .scene-sub,html.dk.dt .home-acc-desc,html.dk.dt #hk-stats .hk-stats-sub,
+html.dk.dt #hk-stats .hk-stats-est,html.dk.dt .page-hero-sub,html.dk.dt #qProgress{color:var(--dt-muted)!important}
+html.dk.dt .ver-btn[data-ver="life"],html.dk.dt .ver-btn[data-ver="advanced"],
+html.dk.dt .ver-btn[data-ver="bb"],html.dk.dt .ver-btn[data-ver="record"]{background:var(--dk-card);border-color:var(--dt-line)}
+html.dk.dt .ver-btn[data-ver="life"]{border-color:#8F7647}
+html.dk.dt .home-acc,html.dk.dt .home-acc-item,html.dk.dt .scene-cell,html.dk.dt #hk-stats .hk-stats-item{background:transparent}
+html.dk.dt .page-hero{background:var(--dt-section-bg);border-color:var(--dt-line)}
+html.dk.dt .page-hero-row h1{color:var(--ink)}
+html.dk.dt .page-back{color:#C3D0D4}
+html.dk.dt .hub-mode-switch,html.dk.dt .type-tab-switch{background:rgba(34,53,60,.72)}
+html.dk.dt .hub-mode-btn.is-on{background:#26363C}
+html.dk.dt #qCard,html.dk.dt #typeTabBasic > .card,html.dk.dt #typeProsCons{border-color:var(--dt-line)}
+html.dk.dt #result .rf-item:hover{background:rgba(221,237,240,.06)}
+html.dk.dt .home-acc-go{color:#D8C69E}
 
 
 /* 配對深入：黑夜色（2026-10-04 修 —— 之前誤放主 style 且冇 html.dk 前綴 → 光模式都變金黃字 ✗） */
