@@ -1,67 +1,58 @@
-# 港式 MBTI · Google Play Store 上架文案
+# 港式 MBTI · Google Play 現行文案同素材
 
-> **用途**：將本文案直接複製到 Play Console。
-> **狀態**：v2.1.0 文案係 **2026-11-10 建議稿，尚未提交 Play Console**；舊文件入面嘅「已提交」只係歷史記錄。
-> **語言**：zh-HK（繁體中文），Play 接受 zh-HK / zh-TW。
+> 更新：2026-12-31。
+> Repo 記錄：2026-12-22 標題、簡短說明同完整說明已送審；`short-desc.txt` 記錄簡短說明已發佈。最新 Play Console 狀態以 Roy 實際畫面為準。
+> 語言：zh-HK。對外貼文以純文字檔為準，唔好直接貼 Markdown。
 
----
+## 現行對外資料
 
-## 文檔索引
+| 欄位 | 使用檔案 | 注意 |
+|---|---|---|
+| 應用名稱 | `app-name.txt` | 用最尾 2026-12-22 版本：`港式 MBTI · 廣東話 16型人格測試`；上面候選只係歷史 |
+| 簡短說明 | `short-desc.txt` | 用最尾 2026-12-22 版本；80 字內 |
+| 完整說明 | `full-desc-play.txt` | **唯一直接複製來源**；2026-12-22 純文字版，冇 Markdown、冇 emoji |
+| 新版本資訊 | `whats-new.txt` | 現時係歷史草稿；下次送審前按實際改動重寫，唔好照貼 |
+| Content rating | `content-rating.md` | 問卷答案參考 |
+| Data safety | `data-safety.md` | 加 SDK、追蹤或付款流程改動後要覆核 |
+| Release 記錄 | `changelog.md` | 內部版本歷史，唔等於 Play 發佈證明 |
+| ASO 關鍵詞 | `keywords.txt` | 自用參考；Play 冇呢個欄位，唔好貼 |
 
-### 對外（Play Console 引用）
+`full-desc.md` 係 Markdown source 稿，**唔好直接貼上 Play**；如內容同 `full-desc-play.txt` 有差異，以後者為準。
 
-| 檔案 | 字數上限 | Play Console 欄位 |
-|------|---------|-------------------|
-| `app-name.txt` | 30 | 應用名稱 |
-| `short-desc.txt` | 80 | 簡短描述 |
-| `full-desc.md` | 4000 | 完整描述（Play 唔支援 markdown，貼嘅時候要去掉 `**` 等格式） |
-| `content-rating.md` | — | Content rating 問卷答案 |
-| `changelog.md` | 500 | 「新版內容」欄 |
-| `data-safety.md` | — | Data safety form 答案 |
-| `keywords.txt` | — | 自用，Play 唔收呢欄（僅 ASO 參考） |
-
-### 對內（開發記錄 · **唔入 Play Console**）
-
-| 檔案 | 用途 |
-|------|------|
-| `PHASE-LOG.md` | Phase-by-phase 開發記錄（包括今次嘅 Play 上架 phase） |
-| `privacy-url-strategy.md` | Step 2a 嘅 Privacy URL 策略決定記錄 |
-
-### 視覺素材（Play Console 必填）
+## 視覺素材
 
 | 檔案 | 規格 |
-|------|------|
-| `feature-graphic-v2.png` | 1024×500 PNG · **用呢張（v2.0 新介面）** |
-| `screenshots/*.png` | 1170×2300 PNG · **7 張（2026-10-13 由 Roy 真機截圖剪裁：剪走手機狀態欄、統一商店規格）** |
-| ↳ 次序 | 01-hero（主頁）／02-quiz（答題）／03-share（結果卡）／04-encyclopedia（16 型百科）／05-nickname（揀稱呼）／06-records（最近 5 次）／07-version（版本選擇）|
-| ↳ 注意 | 全部係真機截圖（同一部機），**唔好再混用舊嘅 Playwright 版**（風格唔一致）；舊 02–06 已於 2026-10-13 `git rm` |
+|---|---|
+| `feature-graphic-v2.png` | 1024×500 PNG |
+| `screenshots/01-hero.png` 至 `07-version.png` | 共 7 張，全部 1170×2300 PNG |
+| `_make-feature-v2.py` | 主題圖生成來源；需要改圖時先改呢個，唔好另找舊素材 |
 
-### 站內對應
+截圖次序：
+
+1. `01-hero.png`：主頁
+2. `02-quiz.png`：答題
+3. `03-share.png`：結果卡
+4. `04-encyclopedia.png`：16 型百科
+5. `05-nickname.png`：揀稱呼
+6. `06-records.png`：最近 5 次紀錄
+7. `07-version.png`：版本選擇
+
+全部係同一套真機截圖；唔好混用舊 Playwright 圖。桌面 UI 改動唔影響呢批手機素材；將來手機 UI 大改先重拍。
+
+## 站內對應
 
 | 站內 | Play Console |
-|------|--------------|
-| `index.html` `#privacy` section | 「應用程式內容」內部 |
-| `privacy.html` | **Privacy policy URL** 欄位 |
+|---|---|
+| `index.html` `#privacy` section | App 內私隱內容 |
+| `privacy.html` | Privacy policy URL：`https://fung2222.github.io/hk-mbti/privacy.html` |
 
----
+## 更新前 checklist
 
-## 上架次序 checklist
-
-1. 揀 `app-name.txt` 入面其中一個 name
-2. 揀 `short-desc.txt` 入面其中一個 short
-3. **`full-desc-play.txt` 直接複製貼到 Play**（純文字、冇 markdown、冇 emoji；字數由 `wc -m` 自己數，唔好信文件寫死嘅數）；`full-desc.md` 係 source 稿，**唔好直接貼**（有 `**` 等 markdown）。
-4. 填 `content-rating.md` 答案
-5. 填 `data-safety.md` 答案
-6. `whats-new.txt` 入面嘅 v2.1.0 建議稿（核對後先貼；500 字內）
-7. 上載 `feature-graphic-v2.png`
-8. 上載 `screenshots/01-hero.png` ~ `06-encyclopedia.png`（v2.0 六張）
-9. 填 Privacy URL = `https://fung2222.github.io/hk-mbti/privacy.html`
-10. **唔好貼 `keywords.txt`**（Play 冇呢欄）
-11. **唔好貼 `PHASE-LOG.md` / `privacy-url-strategy.md`**（純內部記錄）
-
----
-
-## ⚠️ Play Store 唔接受 markdown
-
-完整描述貼入 Play Console 時，要將 `**bold**` 改做 `*bold*`（Play 用單星做粗體），
-或者直接清走 markdown 格式。建議貼之前用純文字編輯器開一次。
+1. 先睇 `docs/HANDOVER.md` 未完成事項；未經 Roy 同意唔好改商店正式資料或出新 AAB。
+2. 核對實際 Live 功能，先更新對外文案；唔好寫未推出嘅承諾。
+3. 貼 `full-desc-play.txt` 純文字，唔好貼 `full-desc.md`。
+4. 標題／簡短說明只用各檔最尾嘅最新記錄，唔好用上方候選。
+5. 新版本資訊按當次改動重寫，500 字內、冇 Markdown、冇 emoji。
+6. 有新增收集、SDK、追蹤或 Billing 改動，先覆核 Data safety。
+7. 手機 UI 有大改，先更新七張截圖；保持同一次真機拍攝嘅風格。
+8. 送審後由 Roy 記錄實際狀態；送審、發佈同審核中係三個唔同狀態，唔好混寫。
