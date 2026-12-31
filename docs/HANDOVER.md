@@ -63,7 +63,7 @@
 - `restorePlayPurchases()` 查詢成功而 Play 表示冇擁有，先可以 `_setTierFree()`；查詢失敗（例如離線）要保持現狀，唔可以誤降級。
 - 稅務 W-8BEN、15% 服務費層級、付款設定檔同銀行帳戶，按上一份已驗收記錄均已完成。
 - Repo 記錄顯示商店標題、簡短說明同完整說明於 2026-12-22 更新；`store-listing/short-desc.txt` 記錄已發佈。最新 Console 狀態仍以 Roy 實際畫面為準。
-- 現行商店素材：7 張 1170×2300 截圖（`01-hero` 至 `07-version`）＋`feature-graphic-v2.png`。今次只改桌面，手機商店截圖唔需要因呢輪重拍。
+- 現行商店素材：8 張 1170×2300 截圖（`01-hero.png` 至 `08-hub.png`，2026-12-31 由 live 站 390×767 @3x 重拍；已上載 Play、送審中）＋`feature-graphic-v2.png`。
 
 ---
 

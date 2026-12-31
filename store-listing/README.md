@@ -27,17 +27,18 @@
 | `screenshots/01-hero.png` 至 `07-version.png` | 共 7 張，全部 1170×2300 PNG |
 | `_make-feature-v2.py` | 主題圖生成來源；需要改圖時先改呢個，唔好另找舊素材 |
 
-截圖次序：
+截圖次序（2026-12-31 上載 Play，等審核中）：
 
 1. `01-hero.png`：主頁
-2. `02-quiz.png`：答題
-3. `03-share.png`：結果卡
-4. `04-encyclopedia.png`：16 型百科
-5. `05-nickname.png`：揀稱呼
-6. `06-records.png`：最近 5 次紀錄
-7. `07-version.png`：版本選擇
+2. `02-version.png`：版本選擇
+3. `03-nickname.png`：揀稱呼（第 2 步）
+4. `04-quiz.png`：答題 35/60
+5. `05-result.png`：結果頁（ENFJ、生活版 60 題、5 分鐘）
+6. `06-records.png`：紀錄（3 次、3/16）
+7. `07-type-enfj.png`：ENFJ 性格頁
+8. `08-hub.png`：性格百科
 
-全部係同一套真機截圖；唔好混用舊 Playwright 圖。桌面 UI 改動唔影響呢批手機素材；將來手機 UI 大改先重拍。
+全部由 live 站（Playwright Chromium，390×767 @3x，1170×2300）2026-12-31 一套拍；唔好混用舊圖。桌面 UI 改動唔影響呢批手機素材；將來手機 UI 大改先重拍。
 
 ## 站內對應
 
